@@ -34,6 +34,7 @@ from .const import (
 from .exceptions import (
     AccessDenied,
     CommandRefused,
+    ConnectionError_,
     ElkronLocalError,
     InvalidAuth,
     InvalidCode,
@@ -73,6 +74,7 @@ __all__ = [
     "IT500WebClient",
     "hash_password",
     "ElkronLocalError",
+    "ConnectionError_",
     "AccessDenied",
     "CommandRefused",
     "InvalidAuth",

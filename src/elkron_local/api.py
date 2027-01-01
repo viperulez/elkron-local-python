@@ -76,6 +76,7 @@ from .const import (
 from .exceptions import (
     AccessDenied,
     CommandRefused,
+    ConnectionError_,
     ElkronLocalError,
     InvalidAuth,
     InvalidCode,
@@ -188,7 +189,7 @@ class IT500WebClient:
                 text = await response.text()
                 set_cookie = response.headers.get("Set-Cookie", "")
         except (aiohttp.ClientError, TimeoutError) as err:
-            raise ElkronLocalError(f"connection failed: {type(err).__name__}") from err
+            raise ConnectionError_(f"connection failed: {type(err).__name__}") from err
         if "TRACKID=" in set_cookie:
             self._cookie = set_cookie.split("TRACKID=", 1)[1].split(";", 1)[0]
         if status == 404:
