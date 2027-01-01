@@ -417,7 +417,7 @@ class IT500WebClient:
     async def _command(self, code: str, path: str, key: str, numbers: Iterable[int]) -> None:
         body = {key: sorted({int(n) for n in numbers})}
         if not body[key]:
-            raise ValueError(f"nothing to send")
+            raise ValueError("nothing to send")
 
         async def operation() -> None:
             payload = await self._request("POST", path, body, as_json=True)
