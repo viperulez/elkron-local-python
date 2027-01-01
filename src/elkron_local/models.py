@@ -368,8 +368,9 @@ def parse_enables(data: dict | None) -> Enables:
 # --- Contacts ---
 
 EMAIL_PATTERN = re.compile(
-    r"^[0-9a-zA-Z][-._a-zA-Z0-9]*@([0-9a-zA-Z][-._0-9a-zA-Z]*\.)+[a-zA-Z]{2,4}$"
+    r"^[0-9a-zA-Z][-._a-zA-Z0-9]*@(?:[0-9a-zA-Z][-_0-9a-zA-Z]*\.)+[a-zA-Z]{2,4}$"
 )
+EMAIL_MAX_LENGTH = 254
 PHONE_PATTERN = re.compile(r"^\+?[0-9]{1,27}$")
 
 
@@ -432,7 +433,7 @@ def clean_address(kind: str, address: str) -> str:
     """Validate and clean a contact address."""
     value = address.replace("<", "").replace(">", "").strip()
     if kind == "email":
-        if not EMAIL_PATTERN.match(value):
+        if len(value) > EMAIL_MAX_LENGTH or not EMAIL_PATTERN.match(value):
             raise ValueError("not a valid email address")
         return value
     value = value.replace(" ", "")

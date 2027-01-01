@@ -144,7 +144,8 @@ class IT500WebClient:
         session_duration: float = SESSION_DURATION,
     ) -> None:
         self._session = session
-        self._base = f"http://{host}"
+        self._base = host if host.startswith(("http://", "https://")) else f"http://{host}"
+        self._base = self._base.rstrip("/")
         self._user = user
         self._password_hash = password_hash
         self._timeout = aiohttp.ClientTimeout(total=timeout)
@@ -393,13 +394,15 @@ class IT500WebClient:
         async with self._lock:
             if not self._open:
                 await self._login()
-            raised = False
+            raised = True
             try:
                 got = await self._raise_level(code)
-                raised = True
                 if got < level:
                     raise AccessDenied(f"code accepted at level {got}, {level} needed")
                 return await operation()
+            except InvalidCode:
+                raised = False
+                raise
             except SessionLost:
                 self._open = False
                 raise
