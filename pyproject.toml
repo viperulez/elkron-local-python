@@ -1,0 +1,61 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "elkron-local"
+version = "1.0.0"
+description = "Python async client for Elkron IT500WEB alarm panels (local network)"
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.10"
+authors = [
+    { name = "viperulez" },
+]
+keywords = [
+    "elkron",
+    "urmet",
+    "alarm",
+    "security",
+    "home-automation",
+    "it500web",
+    "mp500",
+    "local",
+    "intrusion",
+]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Home Automation",
+    "Topic :: Security",
+    "Typing :: Typed",
+]
+dependencies = [
+    "aiohttp>=3.9,<3.12",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0",
+    "pytest-asyncio>=0.23",
+    "aioresponses>=0.7",
+]
+
+[project.urls]
+Homepage = "https://github.com/viperulez/elkron-local-python"
+Repository = "https://github.com/viperulez/elkron-local-python"
+Issues = "https://github.com/viperulez/elkron-local-python/issues"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/elkron_local"]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+testpaths = ["tests"]
